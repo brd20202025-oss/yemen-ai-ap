@@ -22,6 +22,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
+          git reset HEAD -- .github/workflows/android-debug.yml || true
+          rm -f .github/workflows/android-debug.yml || true
+          git add -A
           git commit -m "Unpack Yemen AI project files"
           git push
